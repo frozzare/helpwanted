@@ -68,13 +68,24 @@ func (s *Search) Query() string {
 		"type:issue",
 	}
 
-	for _, s := range strings.Split(strings.ToLower(s.opts.Lang), ",") {
-		f = append(f, fmt.Sprintf("language:\"%s\"", s))
+	for _, lang := range splitList(s.opts.Lang) {
+		f = append(f, fmt.Sprintf("language:\"%s\"", lang))
 	}
 
-	for _, s := range strings.Split(strings.ToLower(s.opts.Labels), ",") {
-		f = append(f, fmt.Sprintf("label:\"%s\"", s))
+	for _, label := range splitList(s.opts.Labels) {
+		f = append(f, fmt.Sprintf("label:\"%s\"", label))
 	}
 
 	return strings.Join(f, " ")
+}
+
+func splitList(value string) []string {
+	var items []string
+	for _, part := range strings.Split(strings.ToLower(value), ",") {
+		part = strings.TrimSpace(part)
+		if part != "" {
+			items = append(items, part)
+		}
+	}
+	return items
 }
